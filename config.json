@@ -1,5 +1,5 @@
 {
-  "version": 1796149009376,
+  "version": 1796149691342,
   "features": {
     "qibla": true,
     "quran": true,
@@ -24,34 +24,43 @@
   },
   "banner": {
     "on": true,
-    "id": "hiwarx-ad-1",
+    "id": "android8-v43",
     "text": {
-      "ar": "حوار X: منصة اجتماعات عربية مصرية خالصة. جرّبها دلوقتي"
+      "ar": "الإصدار الجديد من مِرفاق يتطلب أندرويد 8.0 أو أحدث. الأجهزة الأقدم يستمر فيها إصداركم الحالي بالعمل كالمعتاد."
     },
     "style": "gold",
     "dismissible": false,
     "start": "2026-12-01T15:00:00.000Z",
     "end": "2026-12-04T15:14:00.000Z",
-    "image": "https://khaledmousa2005.github.io/mirfaq-config/img/b-1796098706300.jpg",
+    "image": "https://khaledmousa2005.github.io/mirfaq-config/img/b-1796149333190.jpg",
+    "button": {
+      "label": {
+        "ar": "تفاصيل "
+      },
+      "link": "https://elkhaledtech.github.io/mirfaq/download/"
+    },
     "pos": "bottom",
     "freq": "session"
   },
   "popup": {
     "on": true,
-    "id": "hiwarx-pop-1",
-    "title": {
-      "ar": "جرّب حوار X"
-    },
+    "id": "android8-v43",
     "text": {
-      "ar": "حوار X منصة اجتماعات عربية مصرية خالصة، من فريق الخالد تك. مكالمات واجتماعات بسيطة وبلهجتنا. قريب جداً."
+      "ar": "الإصدار الجديد من مِرفاق يتطلب أندرويد 8.0 أو أحدث. الأجهزة الأقدم يستمر فيها إصداركم الحالي بالعمل كالمعتاد."
     },
-    "once": true,
+    "freq": "session",
     "start": "2026-12-01T15:00:00.000Z",
     "end": "2026-12-04T15:14:00.000Z",
-    "image": "https://khaledmousa2005.github.io/mirfaq-config/img/b-1796098706300.jpg"
+    "image": "https://khaledmousa2005.github.io/mirfaq-config/img/p-1796149653741.jpg",
+    "button": {
+      "label": {
+        "ar": "تفاصيل"
+      },
+      "link": "https://elkhaledtech.github.io/mirfaq/download/"
+    }
   },
   "notice": {
-    "on": true,
+    "on": false,
     "id": "تطبيق جديد",
     "title": {
       "ar": "تحميل تطبيق حوار X"
@@ -77,7 +86,7 @@
     }
   },
   "update": {
-    "on": true,
+    "on": false,
     "id": "v4.2",
     "text": {
       "ar": "يتوفر إصدار جديد من مِرفاق (4.2): تحذيرات الأذان وإعدادات التشغيل التلقائي"
