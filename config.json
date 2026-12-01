@@ -1,5 +1,5 @@
 {
-  "version": 1796098902128,
+  "version": 1796098919240,
   "features": {
     "qibla": true,
     "quran": true,
@@ -69,7 +69,7 @@
     }
   },
   "maintenance": {
-    "on": false,
+    "on": true,
     "message": {
       "ar": "التطبيق تحت الصيانة، نعود قريباً"
     }
