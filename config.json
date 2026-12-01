@@ -1,5 +1,5 @@
 {
-  "version": 1796090439994,
+  "version": 1796090940075,
   "features": {
     "qibla": true,
     "quran": true,
@@ -44,21 +44,6 @@
       "link": "https://nonmendicant-arminda-concedingly.ngrok-free.dev/"
     }
   },
-  "maintenance": {
-    "on": false,
-    "message": {
-      "ar": "التطبيق تحت الصيانة، نعود قريباً"
-    }
-  },
-  "update": {
-    "on": false,
-    "id": "v2.5",
-    "text": {
-      "ar": "يتوفر إصدار جديد من مِرفاق"
-    },
-    "link": "",
-    "latestVersionCode": 8
-  },
   "popup": {
     "on": false,
     "id": "pop-1",
@@ -73,6 +58,21 @@
       "es": "",
       "tr": ""
     }
+  },
+  "maintenance": {
+    "on": false,
+    "message": {
+      "ar": "التطبيق تحت الصيانة، نعود قريباً"
+    }
+  },
+  "update": {
+    "on": false,
+    "id": "v2.5",
+    "text": {
+      "ar": "يتوفر إصدار جديد من مِرفاق"
+    },
+    "link": "",
+    "latestVersionCode": 8
   },
   "donate": {
     "on": true,
