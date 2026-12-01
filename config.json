@@ -1,5 +1,5 @@
 {
-  "version": 1796098766352,
+  "version": 1796098902128,
   "features": {
     "qibla": true,
     "quran": true,
@@ -75,7 +75,7 @@
     }
   },
   "update": {
-    "on": true,
+    "on": false,
     "id": "v3.8",
     "text": {
       "ar": "يتوفر إصدار جديد من مِرفاق"
