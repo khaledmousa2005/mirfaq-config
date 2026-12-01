@@ -1,5 +1,5 @@
 {
-  "version": 1796098919240,
+  "version": 1796099019008,
   "features": {
     "qibla": true,
     "quran": true,
@@ -7,12 +7,12 @@
     "cards": true,
     "profile": true,
     "hijri": true,
-    "ramadan": false,
-    "mood": false,
+    "ramadan": true,
+    "mood": true,
     "hajj": true,
     "tasbih": true,
     "azkar": true,
-    "names": false,
+    "names": true,
     "stats": true,
     "achievements": true,
     "missed": true,
@@ -45,7 +45,7 @@
     }
   },
   "popup": {
-    "on": false,
+    "on": true,
     "id": "حمل التطبيق دلوقتى",
     "once": false,
     "title": {
@@ -69,13 +69,13 @@
     }
   },
   "maintenance": {
-    "on": true,
+    "on": false,
     "message": {
       "ar": "التطبيق تحت الصيانة، نعود قريباً"
     }
   },
   "update": {
-    "on": false,
+    "on": true,
     "id": "v3.8",
     "text": {
       "ar": "يتوفر إصدار جديد من مِرفاق"
@@ -84,7 +84,7 @@
     "latestVersionCode": 9
   },
   "donate": {
-    "on": true,
+    "on": false,
     "closedMessage": {
       "ar": ""
     },
