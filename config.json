@@ -1,5 +1,5 @@
 {
-  "version": 1796098408492,
+  "version": 1796098449850,
   "features": {
     "qibla": true,
     "quran": true,
@@ -7,12 +7,12 @@
     "cards": true,
     "profile": true,
     "hijri": true,
-    "ramadan": true,
-    "mood": true,
+    "ramadan": false,
+    "mood": false,
     "hajj": true,
     "tasbih": true,
     "azkar": true,
-    "names": true,
+    "names": false,
     "stats": true,
     "achievements": true,
     "missed": true,
