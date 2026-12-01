@@ -1,98 +1,209 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>لوحة تحكم مِرفاق</title>
-<style>body{font-family:Cairo,system-ui,sans-serif;background:#f7f2e6;color:#10302b;margin:0;padding:16px}main{max-width:720px;margin:auto}
-fieldset{border:1px solid #cfc3a0;border-radius:14px;margin:12px 0;padding:12px;background:#fffdf8}legend{font-weight:700;color:#0f6b57}
-label{display:block;margin:8px 0 2px;font-size:.9rem}input,select,textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid #cfc3a0;border-radius:10px;font:inherit}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}button{background:#0f6b57;color:#fff;border:0;border-radius:12px;padding:10px 16px;font:inherit;margin:4px 4px 0 0}
-button.alt{background:#8a7a4f}button.ghost{background:transparent;color:#0f6b57;border:1px solid #0f6b57}
-pre{background:#10302b;color:#e8f2ee;padding:12px;border-radius:12px;overflow:auto;direction:ltr;text-align:left;font-size:.8rem}.chk{display:flex;gap:6px;align-items:center}.chk input{width:auto}
-.state{font-size:.9rem;padding:8px 10px;border-radius:10px;background:#efe9d8;margin:6px 0}
-.state.ok{background:#e2f3ec;color:#0f6b57}.state.err{background:#fdeaea;color:#a32424}.state.wait{background:#fdf4e2;color:#8a6a12}
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+:root{--em:#0b6b4f;--gold:#c9a24a;--line:rgba(128,128,128,.18);--card:#fffdf8;--ink:#12332b}
+*{box-sizing:border-box}
+body{font-family:"Cairo",system-ui,sans-serif;background:#f4efe3;color:var(--ink);margin:0;padding:0 12px 110px}
+main{max-width:760px;margin:auto}
+h1{font-size:1.3rem;color:var(--em);margin:18px 0 4px}
+.sub{opacity:.7;font-size:.85rem;margin-bottom:14px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 2px 10px rgba(20,40,30,.06)}
+.sec h2{font-size:1.05rem;color:var(--em);margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.sec .desc{font-size:.82rem;opacity:.7;margin:0 0 10px;line-height:1.8}
+label{display:block;margin:10px 0 3px;font-size:.88rem;font-weight:700}
+input,select,textarea{width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid rgba(128,128,128,.35);border-radius:12px;font:inherit;background:#fff;color:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(11,107,79,.35);border-color:var(--em)}
+textarea{resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+.btn{background:var(--em);color:#fff;border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer;margin:4px 4px 0 0}
+.btn.alt{background:#8a7a4f}.btn.ghost{background:transparent;color:var(--em);border:1.5px solid var(--em)}
+.btn.danger{background:#b3261e}
+.btn:disabled{opacity:.5}
+.state{font-size:.9rem;padding:10px 12px;border-radius:12px;background:#efe9d8;margin:8px 0;line-height:1.8}
+.state.ok{background:#e2f3ec;color:var(--em)}.state.err{background:#fdeaea;color:#a32424}.state.wait{background:#fdf4e2;color:#8a6a12}
 .state a{color:inherit;font-weight:700}
-.hint{font-size:.82rem;opacity:.8;margin:4px 0}
+.hint{font-size:.8rem;opacity:.75;margin:6px 0;line-height:1.8}
+.sw-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);min-height:44px}
+.sw-row:last-child{border-bottom:0}
+.sw-row .t{font-weight:700;font-size:.9rem}
+.sw-row .d{font-size:.76rem;opacity:.65}
+input[type=checkbox].sw{-webkit-appearance:none;appearance:none;width:48px;height:28px;border-radius:999px;background:rgba(128,128,128,.35);border:0;position:relative;cursor:pointer;flex:none;transition:background .18s}
+input[type=checkbox].sw:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:inset-inline-start .18s}
+input[type=checkbox].sw:checked{background:var(--em)}
+input[type=checkbox].sw:checked:after{inset-inline-start:23px}
+.seg{display:flex;background:rgba(128,128,128,.12);border-radius:12px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;padding:9px 8px;border-radius:9px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;color:inherit;margin:0}
+.seg button.on{background:var(--em);color:#fff}
+pre{background:#10302b;color:#e8f2ee;padding:12px;border-radius:12px;overflow:auto;direction:ltr;text-align:left;font-size:.78rem;max-height:300px}
+#search{width:100%;padding:13px 16px;border-radius:14px;border:1.5px solid rgba(128,128,128,.3);font:inherit;background:var(--card);margin:8px 0 4px}
+.savebar{position:fixed;bottom:14px;inset-inline:12px;max-width:736px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:12px 14px;display:flex;align-items:center;gap:10px;z-index:50}
+.savebar .msg{flex:1;font-size:.85rem;font-weight:700}
+.savebar.warn .msg{color:#8a6a12}
+.diff{font-size:.85rem;line-height:2;background:#fdf4e2;border:1px solid #e8d9ae;border-radius:12px;padding:10px 14px;margin:8px 0;display:none}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:520px){.feat-grid{grid-template-columns:1fr}}
+.camp{border:1px dashed rgba(128,128,128,.35);border-radius:14px;padding:10px;margin:8px 0}
+.err-inline{color:#a32424;font-size:.78rem;margin-top:2px;display:none}
+input.bad,textarea.bad{border-color:#b3261e}
+img.pv{max-width:100%;max-height:130px;border-radius:12px;margin-top:6px}
 </style></head><body><main>
 <h1>لوحة تحكم مِرفاق</h1>
-<div class="state" id="loadstate">بتحميل الإعدادات الحالية من الموقع…</div>
+<p class="sub">تتحكم في ملف config.json الذي يسحبه التطبيق كل فترة — التغييرات تظهر للمستخدمين دون تحديث التطبيق.</p>
+<input id="q" type="search" placeholder="ابحث في اللوحة (مثال: إعلان، تبرع، خلفية)" aria-label="بحث">
+<div class="state" id="loadstate">جارٍ تحميل الإعدادات الحالية من الموقع…</div>
 
-<fieldset><legend>حفظ ونشر مباشر</legend>
-<div class="state" id="tokstate">…</div>
-<p class="hint">التوكن بيتحفظ على المتصفح ده بس (مش بيتبعت لأي حد ومش موجود جوه الصفحة). لو مش عندك توكن: افتح <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">github.com/settings/tokens</a> ← Generate new token (classic) ← علّم على <b>repo</b> ← Generate ← انسخ اللي يبدأ بـ ghp_ والصقه هنا مرة واحدة.</p>
-<div class="row"><div style="flex:2"><label>GitHub token</label><input id="tok" type="password" dir="ltr" autocomplete="off" placeholder="ghp_..."></div></div>
-<div class="row"><button type="button" id="tsave">حفظ التوكن</button><button type="button" class="ghost" id="tclear">مسح التوكن</button></div>
+<div class="sec" data-s="توكن نشر حفظ github">
+  <h2>النشر المباشر</h2>
+  <div class="state" id="tokstate">…</div>
+  <p class="hint">التوكن يُحفظ في هذا المتصفح فقط. لإنشائه: github.com/settings/tokens ← Generate new token (classic) ← صلاحية <b>repo</b> ← انسخ الرمز والصقه هنا مرة واحدة.</p>
+  <div class="row"><div style="flex:2"><label>GitHub token</label><input id="tok" type="password" dir="ltr" autocomplete="off" placeholder="ghp_..."></div></div>
+  <div class="row"><button type="button" class="btn ghost" id="tsave">حفظ التوكن</button><button type="button" class="btn ghost" id="tclear">مسح التوكن</button></div>
+</div>
+
+<div class="sec" data-s="رسالة إشعار مستخدمين تنبيه">
+  <h2>رسالة للمستخدمين</h2>
+  <p class="desc">تصل كإعلان داخل التطبيق عند الفتح التالي (بانر أعلى الصفحة أو نافذة منبثقة). إشعار push حقيقي والتطبيق مغلق يحتاج Firebase — قيد التخطيط.</p>
+  <div class="sw-row"><span class="t">تفعيل الرسالة</span><input type="checkbox" class="sw" id="n_on"></div>
+  <label>معرّف الرسالة (غيّره لرسالة جديدة لتظهر لمن رأى القديمة)</label><input id="n_id" placeholder="notice-1">
+  <label>العنوان</label><input id="n_title" placeholder="مثال: إصدار جديد من مِرفاق">
+  <label>نص الرسالة</label><textarea id="n_body" rows="3" placeholder="اكتب الرسالة هنا"></textarea>
+  <div class="row"><div><label>رابط اختياري (https أو صفحة مثل names.html)</label><input id="n_link" dir="ltr"></div><div><label>نص الزر (اختياري)</label><input id="n_bl"></div></div>
+  <label>طريقة العرض</label>
+  <select id="n_show"><option value="popup">نافذة منبثقة عند فتح القسم</option><option value="banner">بانر داخل الصفحة</option></select>
+  <label>أين تظهر</label><select id="n_page"></select>
+  <label>التكرار</label>
+  <select id="n_freq"><option value="once">مرة واحدة لكل مستخدم</option><option value="session">مرة كل جلسة</option><option value="always">كل فتح للقسم</option></select>
+  <div class="row"><div><label>تبدأ (اختياري)</label><input id="n_start" type="datetime-local"></div><div><label>تنتهي (اختياري)</label><input id="n_end" type="datetime-local"></div></div>
+</div>
+
+<div class="sec" data-s="إعلان بانر أعلى الرئيسية صورة">
+  <h2>إعلان البانر</h2>
+  <p class="desc">شريط داخل الصفحة. تختار القسم والموضع، ويظهر فور فتح المستخدم لذلك القسم.</p>
+  <div class="sw-row"><span class="t">تفعيل الإعلان</span><input type="checkbox" class="sw" id="b_on"></div>
+  <label>معرّف الإعلان (غيّره لإعلان جديد)</label><input id="b_id">
+  <label>النص (عربي)</label><textarea id="b_ar" rows="2"></textarea>
+  <details><summary class="hint" style="cursor:pointer">ترجمات (إنجليزي، فرنسي، إسباني، تركي)</summary>
+  <div class="row"><div><label>English</label><input id="b_en"></div><div><label>Français</label><input id="b_fr"></div><div><label>Español</label><input id="b_es"></div><div><label>Türkçe</label><input id="b_tr"></div></div></details>
+  <div class="row">
+    <div><label>الشكل</label><select id="b_style"><option value="">زمردي</option><option value="gold">ذهبي</option><option value="alert">تنبيه</option></select></div>
+    <div><label>أين يظهر</label><select id="b_page"></select></div>
+    <div><label>الموضع</label><select id="b_pos"><option value="top">أعلى الصفحة</option><option value="bottom">أسفل الصفحة</option></select></div>
+  </div>
+  <div class="row"><div><label>التكرار</label><select id="b_freq"><option value="once">حتى يغلقه المستخدم</option><option value="session">مرة كل جلسة</option><option value="always">كل فتح للقسم</option></select></div>
+  <div><label>يبدأ (اختياري)</label><input id="b_start" type="datetime-local"></div><div><label>ينتهي (اختياري)</label><input id="b_end" type="datetime-local"></div></div>
+  <label>صورة الإعلان (ارفعها من جهازك أو الصق رابط https)</label><input id="b_img" dir="ltr" placeholder="https://...">
+  <div class="row"><input type="file" id="b_file" accept="image/*" style="flex:2"><button type="button" class="btn ghost" id="b_clr">مسح الصورة</button></div><div id="b_prev" class="hint"></div>
+  <div class="row"><div><label>نص الزر (اختياري)</label><input id="b_bl"></div><div><label>رابط الزر</label><input id="b_bk" dir="ltr" placeholder="https://... أو names.html"></div></div>
+  <div class="sw-row"><span class="t">يمكن إغلاقه</span><input type="checkbox" class="sw" id="b_dis" checked></div>
+  <div class="err-inline" id="b_err"></div>
+</div>
+
+<div class="sec" data-s="نافذة بوب أب منبثقة إعلان">
+  <h2>نافذة البوب أب</h2>
+  <p class="desc">نافذة منبثقة فوق المحتوى فور فتح المستخدم للقسم المختار.</p>
+  <div class="sw-row"><span class="t">تفعيل النافذة</span><input type="checkbox" class="sw" id="p_on"></div>
+  <label>معرّف (غيّره لنافذة جديدة)</label><input id="p_id">
+  <label>العنوان (عربي، اختياري)</label><input id="p_tar"><label>النص (عربي)</label><textarea id="p_ar" rows="3"></textarea>
+  <details><summary class="hint" style="cursor:pointer">ترجمات</summary>
+  <div class="row"><div><label>English</label><input id="p_en"></div><div><label>Français</label><input id="p_fr"></div><div><label>Español</label><input id="p_es"></div><div><label>Türkçe</label><input id="p_tr"></div></div></details>
+  <div class="row"><div><label>أين تظهر</label><select id="p_page"></select></div><div><label>التكرار</label><select id="p_freq"><option value="once">مرة واحدة لكل مستخدم</option><option value="session">مرة كل جلسة</option><option value="always">كل فتح للقسم</option></select></div></div>
+  <div class="row"><div><label>تبدأ (اختياري)</label><input id="p_start" type="datetime-local"></div><div><label>تنتهي (اختياري)</label><input id="p_end" type="datetime-local"></div></div>
+  <label>صورة النافذة</label><input id="p_img" dir="ltr" placeholder="https://...">
+  <div class="row"><input type="file" id="p_file" accept="image/*" style="flex:2"><button type="button" class="btn ghost" id="p_clr">مسح الصورة</button></div><div id="p_prev" class="hint"></div>
+  <div class="row"><div><label>نص الزر (اختياري)</label><input id="p_bl"></div><div><label>رابط الزر</label><input id="p_bk" dir="ltr"></div></div>
+</div>
+<div class="sec" data-s="تنبيه تحديث إصدار جديد apk">
+  <h2>تنبيه «يتوفر تحديث»</h2>
+  <p class="desc">لافتة ذهبية على الرئيسية بزر تحميل. تظهر فقط داخل التطبيق لمن عنده إصدار أقدم من الرقم أدناه. التثبيت يدوي من المستخدم — لا يوجد تحديث صامت في أندرويد.</p>
+  <div class="sw-row"><span class="t">إظهار التنبيه</span><input type="checkbox" class="sw" id="u_on"></div>
+  <label>النص</label><input id="u_ar" placeholder="يتوفر إصدار جديد من مِرفاق">
+  <div class="row"><div><label>رابط تحميل الـ APK (https)</label><input id="u_link" dir="ltr"></div><div><label>معرّف (غيّره لكل إشعار)</label><input id="u_id"></div></div>
+  <label>رقم إصدار الـ APK الجديد (versionCode). يظهر الإشعار فقط لمن عنده أقل منه</label><input id="u_vc" type="number" min="1" dir="ltr">
+  <div class="err-inline" id="u_err"></div>
+</div>
+
+<div class="sec" data-s="تبرع صدقة فوري اتصالات فودافون انستاباي حملات">
+  <h2>الصدقة والتبرع</h2>
+  <div class="sw-row"><div><span class="t">قسم الدعم مفتوح</span><div class="d">أزِل العلامة لإظهار رسالة الصيانة</div></div><input type="checkbox" class="sw" id="d_on"></div>
+  <label>رسالة الإغلاق / الصيانة</label><textarea id="d_closed" rows="2"></textarea>
+  <label>النص التمهيدي لحملات الخالد تك</label><textarea id="d_intro" rows="3"></textarea>
+  <label>النص التمهيدي لقسم «صدقة جارية: ادعم مِرفاق»</label><textarea id="d_appintro" rows="2"></textarea>
+  <h3 style="font-size:.95rem;margin:14px 0 4px;color:var(--em)">أرقام التحويل</h3>
+  <div class="sw-row"><span class="t">فوري</span><input type="checkbox" class="sw" id="d_f_on"></div>
+  <div class="row"><div><label>رقم فوري</label><input id="d_f_num" dir="ltr" inputmode="tel" data-num></div><div><label>الاسم المسجّل (اختياري)</label><input id="d_f_name"></div></div>
+  <div class="sw-row"><span class="t">اتصالات كاش</span><input type="checkbox" class="sw" id="d_e_on"></div>
+  <div class="row"><div><label>رقم اتصالات كاش</label><input id="d_e_num" dir="ltr" inputmode="tel" data-num></div><div><label>الاسم المسجّل (اختياري)</label><input id="d_e_name"></div></div>
+  <div class="sw-row"><span class="t">فودافون كاش</span><input type="checkbox" class="sw" id="d_v_on"></div>
+  <div class="row"><div><label>رقم فودافون كاش</label><input id="d_v_num" dir="ltr" inputmode="tel" data-num></div><div><label>الاسم المسجّل (اختياري)</label><input id="d_v_name"></div></div>
+  <div class="sw-row"><span class="t">إنستاباي</span><input type="checkbox" class="sw" id="d_i_on"></div>
+  <div class="row"><div><label>عنوان إنستاباي أو رقم</label><input id="d_i_num" dir="ltr"></div><div><label>الاسم المسجّل (اختياري)</label><input id="d_i_name"></div></div>
+  <div class="err-inline" id="d_err"></div>
+  <h3 style="font-size:.95rem;margin:14px 0 4px;color:var(--em)">حملات التبرع</h3>
+  <div id="camps"></div><button type="button" class="btn ghost" id="addc">+ إضافة حملة</button>
+  <p class="hint">التطبيق لا يستقبل مدفوعات؛ يعرض الرقم للنسخ فقط. اترك الرقم فارغاً لتظهر «يُعلن الرقم قريباً».</p>
+</div>
+
+<div class="sec" data-s="أقسام تفعيل إيقاف صفحات">
+  <h2>تشغيل / إيقاف الأقسام</h2>
+  <p class="desc">إيقاف قسم يخفيه من القوائم ويعرض رسالة «غير متاح حالياً» لمن فتحه.</p>
+  <div id="feat" class="feat-grid"></div>
+</div>
+
+<div class="sec" data-s="خلفية خلفيات ورق الجدران">
+  <h2>الخلفية الافتراضية</h2>
+  <p class="desc">تُطبَّق على من لم يختر خلفية بنفسه. اختيار المستخدم الشخصي يبقى مقدَّماً.</p>
+  <label>الخلفية الافتراضية</label><select id="w_def"><option value="">بدون خلفية (الافتراضي)</option></select>
+</div>
+
+<div class="sec" data-s="صيانة إيقاف التطبيق">
+  <h2>الصيانة</h2>
+  <div class="sw-row"><div><span class="t">إيقاف التطبيق مؤقتاً برسالة</span><div class="d">يمسح محتوى كل صفحة ويعرض الرسالة — للطوارئ فقط</div></div><input type="checkbox" class="sw" id="m_on"></div>
+  <label>الرسالة</label><input id="m_ar" placeholder="التطبيق تحت الصيانة مؤقتاً">
+</div>
+
+<div class="diff" id="diff"></div>
+<div class="savebar warn" id="savebar" style="display:none">
+  <span class="msg" id="savemsg"></span>
+  <button type="button" class="btn ghost" id="undo">تراجع</button>
+  <button type="button" class="btn" id="publish">حفظ ونشر</button>
+</div>
 <div class="state" id="savestate" style="display:none"></div>
-<div class="row"><button type="button" id="publish">حفظ ونشر</button><button type="button" class="ghost" id="reload">إعادة تحميل من الموقع</button></div>
-<p class="hint">«حفظ ونشر» بيكتب ملف config.json في مستودع mirfaq-config على طول. جيت هاب بياخد دقيقة–دقيقتين ينشر التعديل، والتطبيق بيسحب الإعدادات كل 10 دقايق (لو التطبيق مفتوح، اقفله وافتحه).</p>
-</fieldset>
-
-<fieldset><legend>إعلان أعلى الصفحة الرئيسية</legend>
-<div class="chk"><input type="checkbox" id="b_on"><label for="b_on" style="margin:0">تفعيل الإعلان</label></div>
-<label>معرّف الإعلان (غيّره لإعلان جديد ليظهر حتى لمن أغلق القديم)</label><input id="b_id">
-<label>النص (عربي)</label><textarea id="b_ar" rows="2"></textarea>
-<div class="row"><div><label>English</label><input id="b_en"></div><div><label>Français</label><input id="b_fr"></div><div><label>Español</label><input id="b_es"></div><div><label>Türkçe</label><input id="b_tr"></div></div>
-<div class="row"><div><label>الشكل</label><select id="b_style"><option value="">زمردي</option><option value="gold">ذهبي</option><option value="alert">تنبيه</option></select></div>
-<div><label>يبدأ (اختياري)</label><input id="b_start" type="datetime-local"></div><div><label>ينتهي (اختياري)</label><input id="b_end" type="datetime-local"></div></div>
-<label>صورة الإعلان (ارفعها من جهازك أو الصق رابط https)</label><div class="row"><div style="flex:2"><input id="b_img" dir="ltr" placeholder="https://... أو ارفع صورة من جهازك"></div></div><div class="row"><input type="file" id="b_file" accept="image/*" style="flex:2"><button type="button" class="ghost" id="b_clr">مسح الصورة</button></div><div id="b_prev" class="hint"></div>
-<div class="row"><div><label>نص الزر (اختياري)</label><input id="b_bl"></div><div><label>رابط الزر: https://... أو صفحة مثل names.html</label><input id="b_bk" dir="ltr"></div></div>
-<div class="chk"><input type="checkbox" id="b_dis"><label for="b_dis" style="margin:0">يمكن إغلاقه</label></div></fieldset>
-
-<fieldset><legend>نافذة إعلان عند فتح التطبيق</legend>
-<div class="chk"><input type="checkbox" id="p_on"><label for="p_on" style="margin:0">تفعيل النافذة</label></div>
-<label>معرّف (غيّره لنافذة جديدة)</label><input id="p_id">
-<div class="chk"><input type="checkbox" id="p_once"><label for="p_once" style="margin:0">تظهر مرة واحدة فقط لكل مستخدم</label></div>
-<label>العنوان (عربي، اختياري)</label><input id="p_tar"><label>النص (عربي)</label><textarea id="p_ar" rows="3"></textarea>
-<div class="row"><div><label>English</label><input id="p_en"></div><div><label>Français</label><input id="p_fr"></div><div><label>Español</label><input id="p_es"></div><div><label>Türkçe</label><input id="p_tr"></div></div>
-<div class="row"><div><label>يبدأ (اختياري)</label><input id="p_start" type="datetime-local"></div><div><label>ينتهي (اختياري)</label><input id="p_end" type="datetime-local"></div></div>
-<label>صورة النافذة (ارفعها من جهازك أو الصق رابط https)</label><div class="row"><div style="flex:2"><input id="p_img" dir="ltr" placeholder="https://... أو ارفع صورة من جهازك"></div></div><div class="row"><input type="file" id="p_file" accept="image/*" style="flex:2"><button type="button" class="ghost" id="p_clr">مسح الصورة</button></div><div id="p_prev" class="hint"></div>
-<div class="row"><div><label>نص الزر (اختياري)</label><input id="p_bl"></div><div><label>رابط الزر: https://... أو صفحة مثل names.html</label><input id="p_bk" dir="ltr"></div></div></fieldset>
-
-<fieldset><legend>تشغيل / إيقاف الأقسام</legend><div id="feat" class="row"></div></fieldset>
-
-<fieldset><legend>قسم الصدقة والتبرع</legend>
-<div class="chk"><input type="checkbox" id="d_on"><label for="d_on" style="margin:0">قسم الدعم مفتوح (أزِل العلامة لإغلاقه وإظهار رسالة الصيانة)</label></div>
-<label>رسالة الإغلاق / الصيانة (عربي)</label><textarea id="d_closed" rows="2" placeholder="نعمل على صيانة هذا القسم، وسيعود قريباً بإذن الله."></textarea>
-<label>النص التمهيدي لحملات الخالد تك</label><textarea id="d_intro" rows="3"></textarea>
-<div class="chk"><input type="checkbox" id="d_f_on"><label for="d_f_on" style="margin:0">فوري مفعّل</label></div>
-<div class="row"><div><label>رقم فوري</label><input id="d_f_num" dir="ltr" inputmode="tel" placeholder="أرقام فقط"></div><div><label>الاسم المسجّل (اختياري)</label><input id="d_f_name"></div></div>
-<div class="chk"><input type="checkbox" id="d_e_on"><label for="d_e_on" style="margin:0">اتصالات كاش مفعّل</label></div>
-<div class="row"><div><label>رقم اتصالات كاش</label><input id="d_e_num" dir="ltr" inputmode="tel" placeholder="أرقام فقط"></div><div><label>الاسم المسجّل (اختياري)</label><input id="d_e_name"></div></div>
-<label>حملات التبرع (الاسم، الكود، الوصف)</label><div id="camps"></div><button type="button" id="addc">+ إضافة حملة</button>
-<p class="hint">ملاحظة: التطبيق لا يستقبل مدفوعات. يعرض الرقم للنسخ فقط. اترك الرقم فارغاً لتظهر عبارة «سيُضاف الرقم قريباً».</p></fieldset>
-
-<fieldset><legend>صيانة</legend><div class="chk"><input type="checkbox" id="m_on"><label for="m_on" style="margin:0">إيقاف التطبيق مؤقتاً برسالة</label></div><label>الرسالة</label><input id="m_ar"></fieldset>
-
-<fieldset><legend>تنبيه تحديث</legend><div class="chk"><input type="checkbox" id="u_on"><label for="u_on" style="margin:0">إظهار</label></div><label>النص</label><input id="u_ar"><label>رابط التحميل https</label><input id="u_link" dir="ltr"><label>معرّف (غيّره لكل إشعار)</label><input id="u_id"><label>رقم إصدار الـAPK الجديد (versionCode، مثلاً 8). يظهر الإشعار فقط لمن عنده رقم أقل</label><input id="u_vc" type="number" min="1"></fieldset>
-
-<div class="row"><button type="button" id="gen">توليد config.json</button><button type="button" class="alt" id="copy">نسخ</button><button type="button" class="alt" id="dl">تنزيل</button></div>
-<p class="hint">لو النشر المباشر مش شغال، انسخ الناتج ده والصقه في ملف <b>config.json</b> في مستودع mirfaq-config من واجهة GitHub واحفظ.</p>
-<pre id="out"></pre></main>
+<div class="row" style="margin-top:10px"><button type="button" class="btn alt" id="gen">توليد config.json</button><button type="button" class="btn alt" id="copy">نسخ</button><button type="button" class="btn alt" id="dl">تنزيل</button><button type="button" class="btn ghost" id="reload">إعادة تحميل من الموقع</button></div>
+<pre id="out" style="display:none"></pre>
 <script>
 const OWNER="khaledmousa2005", REPO="mirfaq-config", FPATH="config.json", BRANCH="main";
-const CONFIG_URL="https://khaledmousa2005.github.io/mirfaq-config/config.json";
+const CONFIG_URL="https://"+OWNER+".github.io/"+REPO+"/"+FPATH;
 const API="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+FPATH;
 const LS_CFG="mirfaq.admin.lastConfig", LS_TOK="mirfaq.admin.token";
 const $=i=>document.getElementById(i);
-const F={home:"الرئيسية",qibla:"القبلة",quran:"المصحف",khatmah:"الختمة",cards:"البطاقات",profile:"ملفي",hijri:"التقويم الهجري",ramadan:"إمساكية رمضان",mood:"دعاء على قدر حالك",hajj:"دليل الحج والعمرة",tasbih:"السبحة",azkar:"الأذكار",names:"أسماء الله",stats:"الإحصائيات",achievements:"الإنجازات",missed:"الفائتة",fasting:"الصيام الفائت",nawafel:"النوافل",wudu:"الوضوء",fiqh:"فقه الصلاة",about:"عن مِرفاق"};
+const F={qibla:"القبلة",quran:"المصحف",quran_audio:"المصحف الصوتي",khatmah:"الختمة",cards:"البطاقات",profile:"ملفي",hijri:"التقويم الهجري",ramadan:"إمساكية رمضان",mood:"دعاء على قدر حالك",hajj:"دليل الحج والعمرة",tasbih:"السبحة",azkar:"الأذكار",names:"أسماء الله",stats:"الإحصائيات",achievements:"الإنجازات",missed:"الفائتة",fasting:"الصيام الفائت",nawafel:"النوافل",wudu:"الوضوء",fiqh:"فقه الصلاة",donate:"الصدقة والتبرع",about:"عن مِرفاق",settings:"الإعدادات"};
+const PAGES=[["home","الرئيسية"],["qibla","القبلة"],["quran","المصحف"],["khatmah","الختمة"],["azkar","الأذكار"],["tasbih","السبحة"],["names","أسماء الله"],["ramadan","رمضان"],["hijri","التقويم"],["missed","الفائتة"],["fasting","الصيام الفائت"],["stats","الإحصائيات"],["achievements","الإنجازات"],["settings","الإعدادات"]];
+const WPS=[["01-nujum-hindasiya","نجوم هندسية"],["02-fajr-sharq","فجر مشرق"],["03-layl-hilal","ليل وهلال"],["04-tasbih-khat","تسبيح بخط عربي"],["05-mihrab-aj","محراب"],["06-rub-alhizb","ربع الحزب"],["07-hizam-kaaba","حزام الكعبة"],["08-ghurub-samt","غروب هادئ"],["09-shabaka-aj","شباك مشربية"],["10-fawanis","فوانيس"],["11-basmala","البسملة"],["12-qubba-khadra","القبة الخضراء"],["13-hudud-thahab","حدود ذهبية"],["14-shamsa","شمسة"],["15-aghsan-hamd","أغصان"],["16-manazil-qamar","منازل القمر"],["17-girih-maghribi","زخرفة مغربية"],["18-dua-samawat","دعاء السماوات"],["19-najm-hawa","نجم الهوى"],["20-salam-aj","سلام"]];
 const DEFC=[{"id":"c1","name":"إفطار صائم","code":"إفطار","desc":"ساهم في وجبة إفطار كاملة لصائم."},{"id":"c2","name":"الملابس","code":"ملابس","desc":"هدوم تستر محتاج."},{"id":"c3","name":"الغطا والدفا","code":"غطا","desc":"غطاء وبطاطين تدفّي كل محتاج في برد الشتا."}];
 let base={};
+const POPT='<option value="">الرئيسية فقط (كما هو معتاد)</option><option value="all">كل الأقسام</option>'+PAGES.map(p=>'<option value="'+p[0]+'">'+p[1]+'</option>').join("");
+["n_page","b_page","p_page"].forEach(i=>{$(i).innerHTML=POPT});
+WPS.forEach(w=>{const o=document.createElement("option");o.value=w[0];o.textContent=w[1];$("w_def").appendChild(o)});
 
 const feat=$("feat");
-Object.keys(F).forEach(k=>{if(k==="home")return;const d=document.createElement("div");d.className="chk";d.innerHTML='<input type="checkbox" id="f_'+k+'" checked><label style="margin:0" for="f_'+k+'"></label>';d.querySelector("label").textContent=F[k];feat.appendChild(d)});
+Object.keys(F).forEach(k=>{const d=document.createElement("div");d.className="sw-row";d.innerHTML='<span class="t"></span><input type="checkbox" class="sw" id="f_'+k+'" checked>';d.querySelector(".t").textContent=F[k];feat.appendChild(d)});
 
 function setV(id,v){const el=$(id);if(el)el.value=(v==null?"":String(v))}
 function toLocal(iso){if(!iso)return"";const d=new Date(iso);if(isNaN(d))return"";const p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes())}
-function setState(el,html,cls){el.className="state"+(cls?" "+cls:"");el.innerHTML=html;el.style.display=""}
+function setState(el,txt,cls){el.className="state"+(cls?" "+cls:"");el.textContent=txt;el.style.display=""}
 
-function addCamp(c){const d=document.createElement("div");d.className="row";d.dataset.cid=(c&&c.id)||"";
- d.innerHTML='<div><label>الاسم</label><input class="c_n"></div><div><label>الكود</label><input class="c_c"></div><div style="flex:2"><label>الوصف</label><input class="c_d"></div><button type="button" class="c_x">حذف</button>';
+function addCamp(c){const d=document.createElement("div");d.className="camp";
+ d.innerHTML='<div class="row"><div><label>الاسم</label><input class="c_n"></div><div><label>الكود</label><input class="c_c"></div></div><label>الوصف</label><input class="c_d"><button type="button" class="btn danger c_x">حذف</button>';
  d.querySelector(".c_n").value=(c&&c.name)||"";d.querySelector(".c_c").value=(c&&c.code)||"";d.querySelector(".c_d").value=(c&&c.desc)||"";
- d.querySelector(".c_x").onclick=()=>d.remove();
+ d.querySelector(".c_x").onclick=()=>{d.remove();markDirty()};
  $("camps").appendChild(d)}
-$("addc").onclick=()=>addCamp({});
+$("addc").onclick=()=>{addCamp({});markDirty()};
 
-/* ---------- تعبئة الحقول من ملف الإعدادات الحالي ---------- */
 function fill(c){
   base=(c&&typeof c==="object")?c:{};
+  baseClean=clean(JSON.parse(JSON.stringify(base)));
   const b=base.banner||{},bt=b.text||{},bb=b.button||{},bbl=bb.label||{};
   $("b_on").checked=!!b.on;setV("b_id",b.id||"ann-1");
   setV("b_ar",bt.ar);setV("b_en",bt.en);setV("b_fr",bt.fr);setV("b_es",bt.es);setV("b_tr",bt.tr);
@@ -100,165 +211,245 @@ function fill(c){
   $("b_dis").checked=b.dismissible!==false;
   setV("b_start",toLocal(b.start));setV("b_end",toLocal(b.end));
   setV("b_img",b.image);setV("b_bl",bbl.ar);setV("b_bk",bb.link);
+  setV("b_page",b.page||"");setV("b_pos",b.pos||"top");setV("b_freq",b.freq||"once");
 
   const p=base.popup||{},pt=p.text||{},pti=p.title||{},pb=p.button||{},pbl=pb.label||{};
-  $("p_on").checked=!!p.on;setV("p_id",p.id||"pop-1");$("p_once").checked=p.once!==false;
+  $("p_on").checked=!!p.on;setV("p_id",p.id||"pop-1");
   setV("p_tar",pti.ar);setV("p_ar",pt.ar);setV("p_en",pt.en);setV("p_fr",pt.fr);setV("p_es",pt.es);setV("p_tr",pt.tr);
   setV("p_start",toLocal(p.start));setV("p_end",toLocal(p.end));
   setV("p_img",p.image);setV("p_bl",pbl.ar);setV("p_bk",pb.link);
+  setV("p_page",p.page||"");setV("p_freq",p.freq||(p.once===false?"always":"once"));
+
+  const n=base.notice||{},nt=n.text||{},nti=n.title||{},nb=n.button||{};
+  $("n_on").checked=!!n.on;setV("n_id",n.id||"notice-1");
+  setV("n_title",nti.ar);setV("n_body",nt.ar);
+  setV("n_link",nb.link);setV("n_bl",(nb.label||{}).ar);
+  setV("n_show",n.show||"popup");setV("n_page",n.page||"");setV("n_freq",n.freq||"once");
+  setV("n_start",toLocal(n.start));setV("n_end",toLocal(n.end));
 
   const m=base.maintenance||{},mm=m.message||{};
   $("m_on").checked=!!m.on;setV("m_ar",mm.ar);
 
   const u=base.update||{},ut=u.text||{};
-  $("u_on").checked=!!u.on;setV("u_id",u.id||"v2.5");setV("u_ar",ut.ar);setV("u_link",u.link);
+  $("u_on").checked=!!u.on;setV("u_id",u.id||"v4.3");setV("u_ar",ut.ar);setV("u_link",u.link);
   setV("u_vc",(typeof u.latestVersionCode==="number")?u.latestVersionCode:"");
 
-  const d=base.donate||{},dm=d.methods||{},fw=dm.fawry||{},et=dm.etisalat||{};
+  const d=base.donate||{},dm=d.methods||{},fw=dm.fawry||{},et=dm.etisalat||{},vo=dm.vodafone||{},ip=dm.instapay||{};
   $("d_on").checked=d.on!==false;
   setV("d_closed",(d.closedMessage||{}).ar);setV("d_intro",(d.intro||{}).ar);
+  setV("d_appintro",((d.appSupport||{}).intro||{}).ar);
   $("d_f_on").checked=fw.on!==false;setV("d_f_num",fw.number);setV("d_f_name",fw.name);
   $("d_e_on").checked=et.on!==false;setV("d_e_num",et.number);setV("d_e_name",et.name);
+  $("d_v_on").checked=dm.vodafone?vo.on!==false:false;setV("d_v_num",vo.number);setV("d_v_name",vo.name);
+  $("d_i_on").checked=dm.instapay?ip.on!==false:false;setV("d_i_num",ip.number);setV("d_i_name",ip.name);
   $("camps").innerHTML="";
   (Array.isArray(d.campaigns)&&d.campaigns.length?d.campaigns:DEFC).forEach(addCamp);
 
-  Object.keys(F).forEach(k=>{if(k==="home")return;const el=$("f_"+k);el.checked=!(base.features&&base.features[k]===false)});
+  setV("w_def",(base.wallpaper||{}).default||"");
+  Object.keys(F).forEach(k=>{const el=$("f_"+k);if(el)el.checked=!(base.features&&base.features[k]===false)});
+  clearDirty();
+}
+/* ---------- بناء الملف + التحقق ---------- */
+function validLink(u){return !u||/^https:\/\//i.test(u)||/^[a-z0-9-]+\.html$/i.test(u)}
+function validate(){
+  const errs=[];
+  const linkF=[["b_bk","رابط زر البانر"],["p_bk","رابط زر النافذة"],["n_link","رابط الرسالة"],["u_link","رابط التحميل"],["b_img","صورة البانر"],["p_img","صورة النافذة"]];
+  linkF.forEach(([id,nm])=>{const el=$(id),v=el.value.trim();el.classList.remove("bad");
+    if(v&&!validLink(v)){el.classList.add("bad");errs.push(nm+" يجب أن يبدأ بـ https:// أو يكون صفحة مثل names.html")}});
+  document.querySelectorAll("[data-num]").forEach(el=>{el.classList.remove("bad");const v=el.value.trim();if(v&&!/^[0-9+]{6,20}$/.test(v)){el.classList.add("bad");errs.push("رقم التحويل يجب أن يكون أرقاماً فقط (6-20 رقماً)")}});
+  const vc=$("u_vc").value.trim();$("u_vc").classList.remove("bad");
+  if($("u_on").checked){if(vc&&!/^[0-9]+$/.test(vc)){$("u_vc").classList.add("bad");errs.push("رقم الإصدار يجب أن يكون رقماً صحيحاً")}
+    if(!$("u_link").value.trim())errs.push("تنبيه التحديث مفعّل بلا رابط تحميل")}
+  if($("n_on").checked&&!$("n_body").value.trim())errs.push("رسالة المستخدمين مفعّلة بلا نص");
+  if($("b_on").checked&&!$("b_ar").value.trim())errs.push("البانر مفعّل بلا نص");
+  if($("p_on").checked&&!$("p_ar").value.trim())errs.push("النافذة مفعّلة بلا نص");
+  return errs;
 }
 
-/* ---------- بناء ملف الإعدادات من الحقول ---------- */
+function clean(o){Object.keys(o).forEach(k=>{const v=o[k];if(v==="")delete o[k];else if(v&&typeof v==="object"&&!Array.isArray(v)){clean(v);if(!Object.keys(v).length)delete o[k]}});return o}
 function build(){
-  const c={version:Date.now(),features:{}};
-  Object.keys(F).forEach(k=>{if(k!=="home")c.features[k]=$("f_"+k).checked});
+  const c={version:Date.now(),features:Object.assign({},base.features)};
+  Object.keys(F).forEach(k=>{const on=$("f_"+k).checked;if(k in c.features||!on)c.features[k]=on});
   const banner={on:$("b_on").checked,id:$("b_id").value.trim(),text:{ar:$("b_ar").value,en:$("b_en").value,fr:$("b_fr").value,es:$("b_es").value,tr:$("b_tr").value},style:$("b_style").value,dismissible:$("b_dis").checked};
   if($("b_start").value)banner.start=new Date($("b_start").value).toISOString();
   if($("b_end").value)banner.end=new Date($("b_end").value).toISOString();
   const bimg=$("b_img").value.trim();if(bimg)banner.image=bimg;
   const blk=$("b_bk").value.trim();if(blk)banner.button={label:{ar:$("b_bl").value},link:blk};
-  c.banner=banner;
+  if($("b_page").value)banner.page=$("b_page").value;
+  if($("b_pos").value!=="top")banner.pos=$("b_pos").value;
+  if($("b_freq").value!=="once")banner.freq=$("b_freq").value;
+  c.banner=clean(banner);
 
-  const popup={on:$("p_on").checked,id:$("p_id").value.trim(),once:$("p_once").checked,title:{ar:$("p_tar").value},text:{ar:$("p_ar").value,en:$("p_en").value,fr:$("p_fr").value,es:$("p_es").value,tr:$("p_tr").value}};
+  const popup={on:$("p_on").checked,id:$("p_id").value.trim(),title:{ar:$("p_tar").value},text:{ar:$("p_ar").value,en:$("p_en").value,fr:$("p_fr").value,es:$("p_es").value,tr:$("p_tr").value}};
+  if($("p_freq").value==="once")popup.once=true;else popup.freq=$("p_freq").value;
   if($("p_start").value)popup.start=new Date($("p_start").value).toISOString();
   if($("p_end").value)popup.end=new Date($("p_end").value).toISOString();
   const pimg=$("p_img").value.trim();if(pimg)popup.image=pimg;
   const plk=$("p_bk").value.trim();if(plk)popup.button={label:{ar:$("p_bl").value},link:plk};
-  c.popup=popup;
+  if($("p_page").value)popup.page=$("p_page").value;
+  c.popup=clean(popup);
 
-  c.maintenance={on:$("m_on").checked,message:{ar:$("m_ar").value}};
+  let notice=null;
+  if($("n_on").checked||base.notice){notice={on:$("n_on").checked,id:$("n_id").value.trim(),title:{ar:$("n_title").value},text:{ar:$("n_body").value},show:$("n_show").value,freq:$("n_freq").value};
+  if($("n_page").value)notice.page=$("n_page").value;
+  if($("n_start").value)notice.start=new Date($("n_start").value).toISOString();
+  if($("n_end").value)notice.end=new Date($("n_end").value).toISOString();
+  const nlk=$("n_link").value.trim();if(nlk)notice.button={label:{ar:$("n_bl").value||"فتح"},link:nlk};
+  if(notice)c.notice=clean(notice);}
+
+  c.maintenance=clean({on:$("m_on").checked,message:{ar:$("m_ar").value}});
 
   const up={on:$("u_on").checked,id:$("u_id").value.trim(),text:{ar:$("u_ar").value},link:$("u_link").value.trim()};
   const vc=parseInt($("u_vc").value,10);if(!isNaN(vc))up.latestVersionCode=vc;
-  c.update=up;
+  c.update=clean(up);
 
   const num=v=>String(v||"").replace(/[^0-9+]/g,"");
   c.donate={on:$("d_on").checked,closedMessage:{ar:$("d_closed").value},intro:{ar:$("d_intro").value},
-    campaigns:[...document.querySelectorAll("#camps .row")].map((r,i)=>({id:r.dataset.cid||("c"+(i+1)),name:r.querySelector(".c_n").value.trim(),code:r.querySelector(".c_c").value.trim(),desc:r.querySelector(".c_d").value.trim()})).filter(x=>x.name),
+    appSupport:{on:true,intro:{ar:$("d_appintro").value}},
+    campaigns:[...document.querySelectorAll("#camps .camp")].map((r,i)=>({id:r.dataset.cid||("c"+(i+1)),name:r.querySelector(".c_n").value.trim(),code:r.querySelector(".c_c").value.trim(),desc:r.querySelector(".c_d").value.trim()})).filter(x=>x.name),
     methods:{fawry:{on:$("d_f_on").checked,number:num($("d_f_num").value),name:$("d_f_name").value},
              etisalat:{on:$("d_e_on").checked,number:num($("d_e_num").value),name:$("d_e_name").value}}};
+  const bm=(base.donate&&base.donate.methods)||{};
+  const vo={on:$("d_v_on").checked,number:num($("d_v_num").value),name:$("d_v_name").value};
+  if(vo.on||vo.number||vo.name||bm.vodafone)c.donate.methods.vodafone=vo;
+  const ip={on:$("d_i_on").checked,number:$("d_i_num").value.trim(),name:$("d_i_name").value};
+  if(ip.on||ip.number||ip.name||bm.instapay)c.donate.methods.instapay=ip;
+  if(!$("d_appintro").value.trim()&&!(base.donate&&base.donate.appSupport))delete c.donate.appSupport;
+  c.donate=clean(c.donate);
+
+  const wd=$("w_def").value;if(wd||base.wallpaper)c.wallpaper=wd?{default:wd}:{};
 
   Object.keys(base).forEach(k=>{if(!(k in c))c[k]=base[k]});
   return c;
 }
-function gen(){const c=build();$("out").textContent=JSON.stringify(c,null,2);return c}
 
-/* ---------- تحميل الإعدادات الحالية ---------- */
+/* ---------- المعاينة والتراجع ---------- */
+const NAMES={banner:"إعلان البانر",popup:"نافذة البوب أب",notice:"رسالة المستخدمين",update:"تنبيه التحديث",donate:"التبرعات",features:"الأقسام",maintenance:"الصيانة",wallpaper:"الخلفية الافتراضية",version:"رقم نسخة الملف"};
+let baseClean={};
+function diffKeys(c){
+  const out=[];
+  Object.keys(c).forEach(k=>{if(k==="version")return;
+    if(JSON.stringify(c[k])!==JSON.stringify(baseClean[k]))out.push(NAMES[k]||k)});
+  return out;
+}
+function markDirty(){
+  const c=build();
+  const ch=diffKeys(c);
+  const bar=$("savebar");
+  if(!ch.length){bar.style.display="none";$("diff").style.display="none";return}
+  bar.style.display="flex";
+  $("savemsg").textContent="تغييرات غير منشورة: "+ch.length;
+  const d=$("diff");d.style.display="block";
+  d.innerHTML="<b>معاينة قبل النشر — ما سيتغير:</b><br>"+ch.map(x=>"• "+x).join("<br>");
+}
+function clearDirty(){$("savebar").style.display="none";$("diff").style.display="none"}
+let dt=null;
+document.querySelector("main").addEventListener("input",()=>{clearTimeout(dt);dt=setTimeout(markDirty,400)});
+document.querySelector("main").addEventListener("change",()=>{clearTimeout(dt);dt=setTimeout(markDirty,200)});
+$("undo").onclick=()=>{fill(base)};
+
+function gen(){const errs=validate();if(errs.length){$("out").style.display="block";$("out").textContent="راجع:\n"+errs.join("\n");return null}const c=build();$("out").style.display="block";$("out").textContent=JSON.stringify(c,null,2);return c}
+/* ---------- تحميل / نشر / توكن / صور ---------- */
 function loadLive(){
-  setState($("loadstate"),"بتحميل الإعدادات الحالية من الموقع…","wait");
+  setState($("loadstate"),"جارٍ تحميل الإعدادات الحالية من الموقع…","wait");
   return fetch(CONFIG_URL+"?t="+Date.now(),{cache:"no-store"})
     .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
     .then(c=>{
       if(!c||typeof c!=="object"||Array.isArray(c))throw new Error("ملف غير صالح");
       fill(c);try{localStorage.setItem(LS_CFG,JSON.stringify(c))}catch(e){}
-      gen();
       const v=c.version?(" — نسخة الملف: "+new Date(c.version).toLocaleString("ar-EG")):"";
-      setState($("loadstate"),"اتحمّلت الإعدادات الحالية من الموقع، الحقول مليانة بقيمك"+v,"ok");
+      setState($("loadstate"),"حُمّلت الإعدادات الحالية من الموقع"+v,"ok");
       return c;
     })
     .catch(e=>{
       let cached=null;try{cached=JSON.parse(localStorage.getItem(LS_CFG)||"null")}catch(err){}
-      if(cached){fill(cached);gen();setState($("loadstate"),"مش قادر أقرا الملف من الموقع دلوقتي ("+e.message+")، فتحمّلت آخر نسخة محفوظة على المتصفح ده. اضغط «إعادة تحميل من الموقع» لو النت رجع.","err")}
-      else{fill({});gen();setState($("loadstate"),"مش قادر أقرا الملف من الموقع ("+e.message+"). ابدأت من القيم الافتراضية، ولو ده مش أول مرة عندك إعدادات ممكن تكون ضاعت — اضغط «إعادة تحميل من الموقع».","err")}
+      if(cached){fill(cached);setState($("loadstate"),"تعذّر قراءة الملف من الموقع ("+e.message+")، فحُمّلت آخر نسخة محفوظة في هذا المتصفح.","err")}
+      else{fill({});setState($("loadstate"),"تعذّر قراءة الملف من الموقع ("+e.message+"). بدأت من القيم الافتراضية.","err")}
       return null;
     });
 }
-
-/* ---------- التوكن ---------- */
 function refreshTok(){
   const t=(localStorage.getItem(LS_TOK)||"").trim();
-  if(t)setState($("tokstate"),"متصل بجيت هاب على المتصفح ده ✅ (التوكن محفوظ)","ok");
-  else setState($("tokstate"),"لسه مش متصل: الصق التوكن تحت مرة واحدة واضغط «حفظ التوكن»، وبعدها «حفظ ونشر» هيشتغل من غير أي خطوة زيادة.","wait");
+  if(t)setState($("tokstate"),"متصل بـ GitHub في هذا المتصفح (التوكن محفوظ)","ok");
+  else setState($("tokstate"),"غير متصل بعد: الصق التوكن مرة واحدة واضغط «حفظ التوكن» ثم يعمل «حفظ ونشر» مباشرة.","wait");
 }
 $("tsave").onclick=()=>{
   const v=$("tok").value.trim();
-  if(v.length<20){setState($("tokstate"),"التوكن قصير أو فاضي — اتأكد إنك نسخته كامل (يبدأ بـ ghp_ أو github_pat_).","err");return}
+  if(v.length<20){setState($("tokstate"),"التوكن قصير أو فارغ — تأكد أنك نسخته كاملاً.","err");return}
   localStorage.setItem(LS_TOK,v);$("tok").value="";refreshTok();
 };
 $("tclear").onclick=()=>{localStorage.removeItem(LS_TOK);$("tok").value="";refreshTok()};
 
-/* ---------- النشر ---------- */
 function b64(str){const bytes=new TextEncoder().encode(str);let bin="";bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin)}
 async function publish(){
   const cfg=gen();
+  if(!cfg){setState($("savestate"),"راجع الأخطاء المحددة بالأحمر قبل النشر.","err");return}
   const token=(localStorage.getItem(LS_TOK)||"").trim();
   if(!token){
-    setState($("savestate"),"محتاج التوكن الأول: الصقه في الخانة فوق واضغط «حفظ التوكن»، وبعد كده اضغط «حفظ ونشر» تاني. (أو انسخ الناتج تحت والصقه في GitHub يدوي.)","err");
-    $("tok").focus();return;
+    setState($("savestate"),"التوكن مطلوب أولاً: الصقه بالأعلى واضغط «حفظ التوكن»، أو انسخ الناتج والصقه في GitHub يدوياً.","err");
+    return;
   }
-  setState($("savestate"),"بينشر على جيت هاب…","wait");
+  setState($("savestate"),"جارٍ النشر على GitHub…","wait");
   try{
     const H={Authorization:"Bearer "+token,Accept:"application/vnd.github+json"};
     let sha=null;
     const g=await fetch(API+"?ref="+BRANCH+"&t="+Date.now(),{headers:H,cache:"no-store"});
     if(g.ok){const gj=await g.json();sha=gj.sha}
-    else if(g.status===401||g.status===403){throw new Error("التوكن مرفوض ("+g.status+"). اعمله توكن جديد بصلاحية repo والصقه من جديد.")}
-    else if(g.status!==404){throw new Error("مش قادر أقرا الملف من جيت هاب ("+g.status+")")}
+    else if(g.status===401||g.status===403){throw new Error("التوكن مرفوض ("+g.status+"). أنشئ توكناً جديداً بصلاحية repo.")}
+    else if(g.status!==404){throw new Error("تعذّرت قراءة الملف من GitHub ("+g.status+")")}
     const body={message:"تحديث إعدادات مِرفاق من لوحة التحكم",content:b64(JSON.stringify(cfg,null,2)+"\n"),branch:BRANCH};
     if(sha)body.sha=sha;
     const p=await fetch(API,{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},H),body:JSON.stringify(body)});
     let pj={};try{pj=await p.json()}catch(e){}
-    if(!p.ok)throw new Error("النشر فشل ("+p.status+") "+(pj.message||""));
+    if(!p.ok)throw new Error("فشل النشر ("+p.status+") "+(pj.message||""));
     base=cfg;try{localStorage.setItem(LS_CFG,JSON.stringify(cfg))}catch(e){}
-    const link=document.createElement("a");
-    link.href=(pj.commit&&pj.commit.html_url)||("https://github.com/"+OWNER+"/"+REPO+"/commits/"+BRANCH);
-    link.target="_blank";link.rel="noopener";link.textContent="شوف الكوميت";
-    setState($("savestate"),"تم النشر ✅ جيت هاب بياخد دقيقة–دقيقتين يظهر التعديل على الموقع، والتطبيق بيسحبه كل 10 دقايق. ","ok");
-    $("savestate").appendChild(link);
+    clearDirty();
+    setState($("savestate"),"تم النشر. يستغرق GitHub دقيقة أو دقيقتين ليظهر التعديل، ويسحبه التطبيق خلال دقائق.","ok");
   }catch(e){
-    setState($("savestate"),"مشكلة: "+e.message+" — ممكن تنسخ الناتج تحت وتلصقه في GitHub يدوي.","err");
+    setState($("savestate"),"مشكلة: "+e.message+" — يمكنك نسخ الناتج ولصقه في GitHub يدوياً.","err");
   }
 }
-
 $("publish").onclick=publish;
 $("reload").onclick=()=>loadLive();
 $("gen").onclick=gen;
-$("copy").onclick=()=>{gen();if(navigator.clipboard)navigator.clipboard.writeText($("out").textContent)};
-$("dl").onclick=()=>{gen();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("out").textContent],{type:"application/json"}));a.download="config.json";a.click()};
+$("copy").onclick=()=>{const c=gen();if(c&&navigator.clipboard)navigator.clipboard.writeText($("out").textContent)};
+$("dl").onclick=()=>{const c=gen();if(!c)return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("out").textContent],{type:"application/json"}));a.download="config.json";a.click()};
 
-/* ---------- رفع الصور: بتتضغط وبتترفع لمجلد img في نفس المستودع ---------- */
-function shrink(file,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{let w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error("تعذر ضغط الصورة")),"image/jpeg",0.82)};im.onerror=()=>rej(new Error("الملف ده مش صورة مقروءة"));im.src=u})}
-function blobB64(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=()=>rej(new Error("تعذر قراءة الملف"));r.readAsDataURL(blob)})}
-function prev(pfx){const v=$(pfx+"_img").value.trim(),el=$(pfx+"_prev");el.innerHTML="";if(/^https:\/\//i.test(v)){const i=document.createElement("img");i.src=v;i.style.cssText="max-width:100%;max-height:140px;border-radius:12px;margin-top:6px";i.onerror=()=>{el.textContent="الصورة دي مش بتفتح: ارفع صورة جديدة أو امسحها."};el.appendChild(i)}}
+/* رفع الصور */
+function shrink(file,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{let w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error("تعذّر ضغط الصورة")),"image/jpeg",0.82)};im.onerror=()=>rej(new Error("الملف ليس صورة مقروءة"));im.src=u})}
+function blobB64(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=()=>rej(new Error("تعذّرت قراءة الملف"));r.readAsDataURL(blob)})}
+function prev(pfx){const v=$(pfx+"_img").value.trim(),el=$(pfx+"_prev");el.innerHTML="";if(/^https:\/\//i.test(v)){const i=document.createElement("img");i.src=v;i.className="pv";i.onerror=()=>{el.textContent="الصورة لا تفتح: ارفع صورة جديدة أو امسحها."};el.appendChild(i)}}
 function wireImg(pfx){
   $(pfx+"_img").addEventListener("input",()=>prev(pfx));
   $(pfx+"_clr").onclick=()=>{$(pfx+"_img").value="";$(pfx+"_file").value="";prev(pfx)};
   $(pfx+"_file").onchange=async()=>{
     const f=$(pfx+"_file").files[0];if(!f)return;const el=$(pfx+"_prev");
     const token=(localStorage.getItem(LS_TOK)||"").trim();
-    if(!token){el.textContent="محتاج التوكن الأول: الصقه في خانة «حفظ ونشر مباشر» فوق واضغط «حفظ التوكن» وبعدها اختار الصورة.";$(pfx+"_file").value="";return}
-    el.textContent="بيضغط الصورة ويرفعها…";
+    if(!token){el.textContent="التوكن مطلوب أولاً: احفظه في قسم النشر ثم اختر الصورة.";$(pfx+"_file").value="";return}
+    el.textContent="جارٍ ضغط الصورة ورفعها…";
     try{
       const blob=await shrink(f,900);const name="img/"+pfx+"-"+Date.now()+".jpg";
       const url="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+name;
       const r=await fetch(url,{method:"PUT",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({message:"رفع صورة من لوحة التحكم",content:await blobB64(blob),branch:BRANCH})});
       let j={};try{j=await r.json()}catch(e){}
-      if(!r.ok)throw new Error(r.status===401||r.status===403?"التوكن مرفوض ("+r.status+")، اعمل توكن جديد بصلاحية repo":"الرفع فشل ("+r.status+") "+(j.message||""));
+      if(!r.ok)throw new Error(r.status===401||r.status===403?"التوكن مرفوض ("+r.status+")":"فشل الرفع ("+r.status+") "+(j.message||""));
       $(pfx+"_img").value="https://"+OWNER+".github.io/"+REPO+"/"+name;
-      {const i=document.createElement("img");i.src=URL.createObjectURL(blob);i.style.cssText="max-width:100%;max-height:140px;border-radius:12px;display:block;margin-top:6px";el.textContent="";el.appendChild(i);el.appendChild(document.createTextNode("اترفعت ✅ جيت هاب بياخد دقيقة–دقيقتين تظهر. دوس «حفظ ونشر» عشان الإعلان ياخدها."))}
+      {const i=document.createElement("img");i.src=URL.createObjectURL(blob);i.className="pv";el.textContent="";el.appendChild(i);el.appendChild(document.createTextNode("رُفعت. اضغط «حفظ ونشر» ليأخذها الإعلان."))}
     }catch(e){el.textContent="مشكلة: "+e.message}
   };
 }
 wireImg("b");wireImg("p");
 
+/* بحث الأقسام */
+$("q").addEventListener("input",()=>{
+  const v=$("q").value.trim().toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+  document.querySelectorAll(".sec").forEach(s=>{
+    const t=(s.dataset.s+" "+s.textContent).toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+    s.style.display=(!v||t.includes(v))?"":"none";
+  });
+});
+
 refreshTok();
 loadLive();
 </script>
-</body></html>
+</main></body></html>
