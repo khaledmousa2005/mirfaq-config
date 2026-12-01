@@ -1,5 +1,5 @@
 {
-  "version": 1796098449850,
+  "version": 1796098529613,
   "features": {
     "qibla": true,
     "quran": true,
@@ -32,7 +32,7 @@
       "es": "",
       "tr": ""
     },
-    "style": "gold",
+    "style": "alert",
     "dismissible": true,
     "start": "2026-12-01T04:14:00.000Z",
     "end": "2026-12-15T01:59:00.000Z",
