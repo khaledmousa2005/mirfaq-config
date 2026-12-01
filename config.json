@@ -1,5 +1,5 @@
 {
-  "version": 1796095901598,
+  "version": 1796096087041,
   "features": {
     "qibla": true,
     "quran": true,
@@ -75,12 +75,12 @@
     }
   },
   "update": {
-    "on": false,
+    "on": true,
     "id": "v2.5",
     "text": {
       "ar": "يتوفر إصدار جديد من مِرفاق"
     },
-    "link": "",
+    "link": "https://elkhaledtech.github.io/downloads/Mirfaq.apk",
     "latestVersionCode": 8
   },
   "donate": {
