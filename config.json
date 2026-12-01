@@ -1,5 +1,5 @@
 {
-  "version": 1796094037717,
+  "version": 1796095797662,
   "features": {
     "qibla": true,
     "quran": true,
@@ -65,7 +65,7 @@
       "label": {
         "ar": "اغلاق"
       },
-      "link": "https://elkhaledtech.github.io/downloads/Mirfaq.apk"
+      "link": "https://elkhaledtech.github.io/#mirfaq"
     }
   },
   "maintenance": {
@@ -109,6 +109,12 @@
         "name": "الغطا والدفا",
         "code": "غطا",
         "desc": "غطاء وبطاطين تدفّي كل محتاج في برد الشتا."
+      },
+      {
+        "id": "c4",
+        "name": "حملة اكفال يتيم",
+        "code": "يتيم",
+        "desc": "حملة اكفال يتيم بتساعد في كفالة الايتام"
       }
     ],
     "methods": {
