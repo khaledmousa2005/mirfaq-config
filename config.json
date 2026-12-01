@@ -1,5 +1,5 @@
 {
-  "version": 1796099539115,
+  "version": 1796138086895,
   "features": {
     "qibla": true,
     "quran": true,
@@ -23,10 +23,10 @@
     "about": true
   },
   "banner": {
-    "on": false,
-    "id": "نزل حوار x",
+    "on": true,
+    "id": "hiwarx-ad-1",
     "text": {
-      "ar": "منصة اجتماعات عربية مصرية خالصه",
+      "ar": "حوار X: منصة اجتماعات عربية مصرية خالصة. جرّبها دلوقتي",
       "en": "",
       "fr": "",
       "es": "",
@@ -34,39 +34,27 @@
     },
     "style": "",
     "dismissible": false,
-    "start": "2026-12-01T04:14:00.000Z",
-    "end": "2026-12-15T01:59:00.000Z",
-    "image": "https://khaledmousa2005.github.io/mirfaq-config/img/b-1796098706300.jpg",
-    "button": {
-      "label": {
-        "ar": "فتح"
-      },
-      "link": "https://nonmendicant-arminda-concedingly.ngrok-free.dev/"
-    }
+    "start": "2026-12-01T15:00:00.000Z",
+    "end": "2026-12-04T15:14:00.000Z",
+    "image": "https://khaledmousa2005.github.io/mirfaq-config/img/b-1796098706300.jpg"
   },
   "popup": {
-    "on": false,
-    "id": "حمل التطبيق دلوقتى",
-    "once": false,
+    "on": true,
+    "id": "hiwarx-pop-1",
+    "once": true,
     "title": {
-      "ar": "حمل التطبيق دلوقتي علي هاتفك"
+      "ar": "جرّب حوار X"
     },
     "text": {
-      "ar": "تقدر تحمل تطبيق مرفاق لللاندرويد ويبقا معاك علي الهاتف ....مرفاق خير رفيق لخير طريق",
+      "ar": "حوار X منصة اجتماعات عربية مصرية خالصة، من فريق الخالد تك. مكالمات واجتماعات بسيطة وبلهجتنا. قريب جداً.",
       "en": "",
       "fr": "",
       "es": "",
       "tr": ""
     },
-    "start": "2026-12-01T02:56:00.000Z",
-    "end": "2026-12-29T02:56:00.000Z",
-    "image": "https://elkhaledtech.github.io/shot-m1.jpg",
-    "button": {
-      "label": {
-        "ar": "تحميل الان"
-      },
-      "link": "https://elkhaledtech.github.io/#mirfaq"
-    }
+    "start": "2026-12-01T15:00:00.000Z",
+    "end": "2026-12-04T15:14:00.000Z",
+    "image": "https://khaledmousa2005.github.io/mirfaq-config/img/b-1796098706300.jpg"
   },
   "maintenance": {
     "on": false,
