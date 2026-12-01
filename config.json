@@ -1,5 +1,5 @@
 {
-  "version": 1796097283256,
+  "version": 1796098408492,
   "features": {
     "qibla": true,
     "quran": true,
@@ -34,7 +34,7 @@
     },
     "style": "gold",
     "dismissible": true,
-    "start": "2026-12-01T01:59:00.000Z",
+    "start": "2026-12-01T04:14:00.000Z",
     "end": "2026-12-15T01:59:00.000Z",
     "image": "https://khaledmousa2005.github.io/mirfaq-config/img/b-1796097211666.jpg",
     "button": {
