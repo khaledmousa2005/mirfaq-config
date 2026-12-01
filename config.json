@@ -1,5 +1,5 @@
 {
-  "version": 1796096989118,
+  "version": 1796097076085,
   "features": {
     "qibla": true,
     "quran": true,
@@ -63,7 +63,7 @@
     "image": "https://elkhaledtech.github.io/shot-m1.jpg",
     "button": {
       "label": {
-        "ar": "اغلاق"
+        "ar": "تحميل الان"
       },
       "link": "https://elkhaledtech.github.io/#mirfaq"
     }
