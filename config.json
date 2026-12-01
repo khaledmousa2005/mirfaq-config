@@ -76,12 +76,12 @@
   },
   "update": {
     "on": true,
-    "id": "v3.8",
+    "id": "v4.1",
     "text": {
-      "ar": "يتوفر إصدار جديد من مِرفاق"
+      "ar": "يتوفر إصدار جديد من مِرفاق (4.1)"
     },
     "link": "https://elkhaledtech.github.io/downloads/Mirfaq.apk",
-    "latestVersionCode": 9
+    "latestVersionCode": 23
   },
   "donate": {
     "on": false,
