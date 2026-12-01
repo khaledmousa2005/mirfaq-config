@@ -1,5 +1,5 @@
 {
-  "version": 1796093966973,
+  "version": 1796094037717,
   "features": {
     "qibla": true,
     "quran": true,
@@ -36,6 +36,7 @@
     "dismissible": true,
     "start": "2026-12-01T01:59:00.000Z",
     "end": "2026-12-15T01:59:00.000Z",
+    "image": "https://elkhaledtech.github.io/downloads/Mirfaq.apk",
     "button": {
       "label": {
         "ar": "اغلاق"
