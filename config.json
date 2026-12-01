@@ -1,5 +1,5 @@
 {
-  "version": 1796096443730,
+  "version": 1796096498692,
   "features": {
     "qibla": true,
     "quran": true,
@@ -39,7 +39,7 @@
     "image": "https://elkhaledtech.github.io/downloads/Mirfaq.apk",
     "button": {
       "label": {
-        "ar": "اغلاق"
+        "ar": "فتح"
       },
       "link": "https://nonmendicant-arminda-concedingly.ngrok-free.dev/"
     }
