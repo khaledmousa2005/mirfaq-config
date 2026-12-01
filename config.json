@@ -1,19 +1,47 @@
 {
-  "version": 4,
-  "features": {},
-  "banner": {
-    "on": false,
-    "id": "ann-1",
-    "text": {
-      "ar": ""
-    }
+  "version": 1796090439994,
+  "features": {
+    "qibla": true,
+    "quran": true,
+    "khatmah": true,
+    "cards": true,
+    "profile": true,
+    "hijri": true,
+    "ramadan": true,
+    "mood": true,
+    "hajj": true,
+    "tasbih": true,
+    "azkar": true,
+    "names": true,
+    "stats": true,
+    "achievements": true,
+    "missed": true,
+    "fasting": true,
+    "nawafel": true,
+    "wudu": true,
+    "fiqh": true,
+    "about": true
   },
-  "popup": {
-    "on": false,
-    "id": "pop-1",
-    "once": true,
+  "banner": {
+    "on": true,
+    "id": "نزل حوار x",
     "text": {
-      "ar": ""
+      "ar": "منصة اجتماعات عربية مصرية خالصه",
+      "en": "",
+      "fr": "",
+      "es": "",
+      "tr": ""
+    },
+    "style": "gold",
+    "dismissible": true,
+    "start": "2026-12-01T01:59:00.000Z",
+    "end": "2026-12-15T01:59:00.000Z",
+    "image": "https://nonmendicant-arminda-concedingly.ngrok-free.dev/",
+    "button": {
+      "label": {
+        "ar": ""
+      },
+      "link": "https://nonmendicant-arminda-concedingly.ngrok-free.dev/"
     }
   },
   "maintenance": {
@@ -25,31 +53,34 @@
   "update": {
     "on": false,
     "id": "v2.5",
-    "latestVersionCode": 8,
     "text": {
+      "ar": "يتوفر إصدار جديد من مِرفاق"
+    },
+    "link": "",
+    "latestVersionCode": 8
+  },
+  "popup": {
+    "on": false,
+    "id": "pop-1",
+    "once": true,
+    "title": {
       "ar": ""
     },
-    "link": ""
+    "text": {
+      "ar": "",
+      "en": "",
+      "fr": "",
+      "es": "",
+      "tr": ""
+    }
   },
   "donate": {
     "on": true,
     "closedMessage": {
-      "ar": "نعمل على صيانة هذا القسم، وسيعود قريباً بإذن الله."
+      "ar": ""
     },
     "intro": {
       "ar": "الخالد تك بتجمع تبرعات الحملات دي وبتشتري بيها وتوصّل المساعدات للمستحقين بنفسها، من غير ما تقتطع أي مبلغ لنفسها."
-    },
-    "methods": {
-      "fawry": {
-        "on": true,
-        "number": "5078086707280876",
-        "name": ""
-      },
-      "etisalat": {
-        "on": true,
-        "number": "01148223698",
-        "name": ""
-      }
     },
     "campaigns": [
       {
@@ -70,6 +101,18 @@
         "code": "غطا",
         "desc": "غطاء وبطاطين تدفّي كل محتاج في برد الشتا."
       }
-    ]
+    ],
+    "methods": {
+      "fawry": {
+        "on": true,
+        "number": "5078086707280876",
+        "name": ""
+      },
+      "etisalat": {
+        "on": true,
+        "number": "01148223698",
+        "name": ""
+      }
+    }
   }
 }
