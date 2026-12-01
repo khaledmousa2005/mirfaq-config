@@ -32,7 +32,7 @@ pre{background:#10302b;color:#e8f2ee;padding:12px;border-radius:12px;overflow:au
 <div class="row"><div><label>English</label><input id="b_en"></div><div><label>Français</label><input id="b_fr"></div><div><label>Español</label><input id="b_es"></div><div><label>Türkçe</label><input id="b_tr"></div></div>
 <div class="row"><div><label>الشكل</label><select id="b_style"><option value="">زمردي</option><option value="gold">ذهبي</option><option value="alert">تنبيه</option></select></div>
 <div><label>يبدأ (اختياري)</label><input id="b_start" type="datetime-local"></div><div><label>ينتهي (اختياري)</label><input id="b_end" type="datetime-local"></div></div>
-<label>رابط صورة https (اختياري)</label><input id="b_img" dir="ltr">
+<label>صورة الإعلان (ارفعها من جهازك أو الصق رابط https)</label><div class="row"><div style="flex:2"><input id="b_img" dir="ltr" placeholder="https://... أو ارفع صورة من جهازك"></div></div><div class="row"><input type="file" id="b_file" accept="image/*" style="flex:2"><button type="button" class="ghost" id="b_clr">مسح الصورة</button></div><div id="b_prev" class="hint"></div>
 <div class="row"><div><label>نص الزر (اختياري)</label><input id="b_bl"></div><div><label>رابط الزر: https://... أو صفحة مثل names.html</label><input id="b_bk" dir="ltr"></div></div>
 <div class="chk"><input type="checkbox" id="b_dis"><label for="b_dis" style="margin:0">يمكن إغلاقه</label></div></fieldset>
 
@@ -43,7 +43,7 @@ pre{background:#10302b;color:#e8f2ee;padding:12px;border-radius:12px;overflow:au
 <label>العنوان (عربي، اختياري)</label><input id="p_tar"><label>النص (عربي)</label><textarea id="p_ar" rows="3"></textarea>
 <div class="row"><div><label>English</label><input id="p_en"></div><div><label>Français</label><input id="p_fr"></div><div><label>Español</label><input id="p_es"></div><div><label>Türkçe</label><input id="p_tr"></div></div>
 <div class="row"><div><label>يبدأ (اختياري)</label><input id="p_start" type="datetime-local"></div><div><label>ينتهي (اختياري)</label><input id="p_end" type="datetime-local"></div></div>
-<label>رابط صورة https (اختياري)</label><input id="p_img" dir="ltr">
+<label>صورة النافذة (ارفعها من جهازك أو الصق رابط https)</label><div class="row"><div style="flex:2"><input id="p_img" dir="ltr" placeholder="https://... أو ارفع صورة من جهازك"></div></div><div class="row"><input type="file" id="p_file" accept="image/*" style="flex:2"><button type="button" class="ghost" id="p_clr">مسح الصورة</button></div><div id="p_prev" class="hint"></div>
 <div class="row"><div><label>نص الزر (اختياري)</label><input id="p_bl"></div><div><label>رابط الزر: https://... أو صفحة مثل names.html</label><input id="p_bk" dir="ltr"></div></div></fieldset>
 
 <fieldset><legend>تشغيل / إيقاف الأقسام</legend><div id="feat" class="row"></div></fieldset>
@@ -232,6 +232,31 @@ $("reload").onclick=()=>loadLive();
 $("gen").onclick=gen;
 $("copy").onclick=()=>{gen();if(navigator.clipboard)navigator.clipboard.writeText($("out").textContent)};
 $("dl").onclick=()=>{gen();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("out").textContent],{type:"application/json"}));a.download="config.json";a.click()};
+
+/* ---------- رفع الصور: بتتضغط وبتترفع لمجلد img في نفس المستودع ---------- */
+function shrink(file,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{let w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error("تعذر ضغط الصورة")),"image/jpeg",0.82)};im.onerror=()=>rej(new Error("الملف ده مش صورة مقروءة"));im.src=u})}
+function blobB64(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=()=>rej(new Error("تعذر قراءة الملف"));r.readAsDataURL(blob)})}
+function prev(pfx){const v=$(pfx+"_img").value.trim(),el=$(pfx+"_prev");el.innerHTML="";if(/^https:\/\//i.test(v)){const i=document.createElement("img");i.src=v;i.style.cssText="max-width:100%;max-height:140px;border-radius:12px;margin-top:6px";i.onerror=()=>{el.textContent="الصورة دي مش بتفتح: ارفع صورة جديدة أو امسحها."};el.appendChild(i)}}
+function wireImg(pfx){
+  $(pfx+"_img").addEventListener("input",()=>prev(pfx));
+  $(pfx+"_clr").onclick=()=>{$(pfx+"_img").value="";$(pfx+"_file").value="";prev(pfx)};
+  $(pfx+"_file").onchange=async()=>{
+    const f=$(pfx+"_file").files[0];if(!f)return;const el=$(pfx+"_prev");
+    const token=(localStorage.getItem(LS_TOK)||"").trim();
+    if(!token){el.textContent="محتاج التوكن الأول: الصقه في خانة «حفظ ونشر مباشر» فوق واضغط «حفظ التوكن» وبعدها اختار الصورة.";$(pfx+"_file").value="";return}
+    el.textContent="بيضغط الصورة ويرفعها…";
+    try{
+      const blob=await shrink(f,900);const name="img/"+pfx+"-"+Date.now()+".jpg";
+      const url="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+name;
+      const r=await fetch(url,{method:"PUT",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({message:"رفع صورة من لوحة التحكم",content:await blobB64(blob),branch:BRANCH})});
+      let j={};try{j=await r.json()}catch(e){}
+      if(!r.ok)throw new Error(r.status===401||r.status===403?"التوكن مرفوض ("+r.status+")، اعمل توكن جديد بصلاحية repo":"الرفع فشل ("+r.status+") "+(j.message||""));
+      $(pfx+"_img").value="https://"+OWNER+".github.io/"+REPO+"/"+name;
+      {const i=document.createElement("img");i.src=URL.createObjectURL(blob);i.style.cssText="max-width:100%;max-height:140px;border-radius:12px;display:block;margin-top:6px";el.textContent="";el.appendChild(i);el.appendChild(document.createTextNode("اترفعت ✅ جيت هاب بياخد دقيقة–دقيقتين تظهر. دوس «حفظ ونشر» عشان الإعلان ياخدها."))}
+    }catch(e){el.textContent="مشكلة: "+e.message}
+  };
+}
+wireImg("b");wireImg("p");
 
 refreshTok();
 loadLive();
