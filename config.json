@@ -1,5 +1,5 @@
 {
-  "version": 1796099019008,
+  "version": 1796099256766,
   "features": {
     "qibla": true,
     "quran": true,
@@ -23,7 +23,7 @@
     "about": true
   },
   "banner": {
-    "on": true,
+    "on": false,
     "id": "نزل حوار x",
     "text": {
       "ar": "منصة اجتماعات عربية مصرية خالصه",
@@ -45,7 +45,7 @@
     }
   },
   "popup": {
-    "on": true,
+    "on": false,
     "id": "حمل التطبيق دلوقتى",
     "once": false,
     "title": {
