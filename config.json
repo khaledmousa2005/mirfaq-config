@@ -1,5 +1,5 @@
 {
-  "version": 1796150500707,
+  "version": 1796150614363,
   "features": {
     "qibla": true,
     "quran": true,
@@ -139,6 +139,6 @@
     }
   },
   "wallpaper": {
-    "default": "02-fajr-sharq"
+    "default": "11-basmala"
   }
 }
