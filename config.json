@@ -1,5 +1,5 @@
 {
-  "version": 1796093033960,
+  "version": 1796093138134,
   "features": {
     "qibla": true,
     "quran": true,
@@ -36,10 +36,9 @@
     "dismissible": true,
     "start": "2026-12-01T01:59:00.000Z",
     "end": "2026-12-15T01:59:00.000Z",
-    "image": "https://nonmendicant-arminda-concedingly.ngrok-free.dev/",
     "button": {
       "label": {
-        "ar": ""
+        "ar": "اغلاق"
       },
       "link": "https://nonmendicant-arminda-concedingly.ngrok-free.dev/"
     }
