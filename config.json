@@ -1,5 +1,5 @@
 {
-  "version": 1796097076085,
+  "version": 1796097283256,
   "features": {
     "qibla": true,
     "quran": true,
@@ -36,7 +36,7 @@
     "dismissible": true,
     "start": "2026-12-01T01:59:00.000Z",
     "end": "2026-12-15T01:59:00.000Z",
-    "image": "https://elkhaledtech.github.io/downloads/Mirfaq.apk",
+    "image": "https://khaledmousa2005.github.io/mirfaq-config/img/b-1796097211666.jpg",
     "button": {
       "label": {
         "ar": "فتح"
@@ -76,12 +76,12 @@
   },
   "update": {
     "on": true,
-    "id": "v2.5",
+    "id": "v3.8",
     "text": {
       "ar": "يتوفر إصدار جديد من مِرفاق"
     },
     "link": "https://elkhaledtech.github.io/downloads/Mirfaq.apk",
-    "latestVersionCode": 8
+    "latestVersionCode": 9
   },
   "donate": {
     "on": true,
