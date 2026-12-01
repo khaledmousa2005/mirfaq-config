@@ -1,5 +1,5 @@
 {
-  "version": 1796098529613,
+  "version": 1796098766352,
   "features": {
     "qibla": true,
     "quran": true,
@@ -32,11 +32,11 @@
       "es": "",
       "tr": ""
     },
-    "style": "alert",
-    "dismissible": true,
+    "style": "",
+    "dismissible": false,
     "start": "2026-12-01T04:14:00.000Z",
     "end": "2026-12-15T01:59:00.000Z",
-    "image": "https://khaledmousa2005.github.io/mirfaq-config/img/b-1796097211666.jpg",
+    "image": "https://khaledmousa2005.github.io/mirfaq-config/img/b-1796098706300.jpg",
     "button": {
       "label": {
         "ar": "فتح"
@@ -45,9 +45,9 @@
     }
   },
   "popup": {
-    "on": true,
+    "on": false,
     "id": "حمل التطبيق دلوقتى",
-    "once": true,
+    "once": false,
     "title": {
       "ar": "حمل التطبيق دلوقتي علي هاتفك"
     },
@@ -121,12 +121,12 @@
       "fawry": {
         "on": true,
         "number": "5078086707280876",
-        "name": ""
+        "name": "خالد موسى"
       },
       "etisalat": {
         "on": true,
         "number": "01148223698",
-        "name": ""
+        "name": "خالد موسى"
       }
     }
   }
