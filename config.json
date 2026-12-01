@@ -1,5 +1,5 @@
 {
-  "version": 1796138086895,
+  "version": 1796148421682,
   "features": {
     "qibla": true,
     "quran": true,
@@ -26,35 +26,49 @@
     "on": true,
     "id": "hiwarx-ad-1",
     "text": {
-      "ar": "حوار X: منصة اجتماعات عربية مصرية خالصة. جرّبها دلوقتي",
-      "en": "",
-      "fr": "",
-      "es": "",
-      "tr": ""
+      "ar": "حوار X: منصة اجتماعات عربية مصرية خالصة. جرّبها دلوقتي"
     },
-    "style": "",
+    "style": "gold",
     "dismissible": false,
     "start": "2026-12-01T15:00:00.000Z",
     "end": "2026-12-04T15:14:00.000Z",
-    "image": "https://khaledmousa2005.github.io/mirfaq-config/img/b-1796098706300.jpg"
+    "image": "https://khaledmousa2005.github.io/mirfaq-config/img/b-1796098706300.jpg",
+    "pos": "bottom",
+    "freq": "session"
   },
   "popup": {
     "on": true,
     "id": "hiwarx-pop-1",
-    "once": true,
     "title": {
       "ar": "جرّب حوار X"
     },
     "text": {
-      "ar": "حوار X منصة اجتماعات عربية مصرية خالصة، من فريق الخالد تك. مكالمات واجتماعات بسيطة وبلهجتنا. قريب جداً.",
-      "en": "",
-      "fr": "",
-      "es": "",
-      "tr": ""
+      "ar": "حوار X منصة اجتماعات عربية مصرية خالصة، من فريق الخالد تك. مكالمات واجتماعات بسيطة وبلهجتنا. قريب جداً."
     },
+    "once": true,
     "start": "2026-12-01T15:00:00.000Z",
     "end": "2026-12-04T15:14:00.000Z",
     "image": "https://khaledmousa2005.github.io/mirfaq-config/img/b-1796098706300.jpg"
+  },
+  "notice": {
+    "on": true,
+    "id": "تطبيق جديد",
+    "title": {
+      "ar": "تحميل تطبيق حوار X"
+    },
+    "text": {
+      "ar": "تقدر تحمل تطبيق حوار X دلوقتي وتعمل غرف اجتماعات فيديو او صوتيه"
+    },
+    "show": "popup",
+    "freq": "session",
+    "start": "2026-12-01T18:00:00.000Z",
+    "end": "2026-12-03T18:05:00.000Z",
+    "button": {
+      "label": {
+        "ar": "حمل من هنا"
+      },
+      "link": "https://nonmendicant-arminda-concedingly.ngrok-free.dev/"
+    }
   },
   "maintenance": {
     "on": false,
@@ -73,9 +87,6 @@
   },
   "donate": {
     "on": true,
-    "closedMessage": {
-      "ar": ""
-    },
     "intro": {
       "ar": "الخالد تك بتجمع تبرعات الحملات دي وبتشتري بيها وتوصّل المساعدات للمستحقين بنفسها، من غير ما تقتطع أي مبلغ لنفسها."
     },
@@ -117,5 +128,8 @@
         "name": "خالد موسى"
       }
     }
+  },
+  "wallpaper": {
+    "default": "02-fajr-sharq"
   }
 }
