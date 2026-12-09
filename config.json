@@ -1,5 +1,5 @@
 {
-  "version": 1796838892448,
+  "version": 1796838969122,
   "features": {
     "qibla": true,
     "quran": true,
@@ -60,7 +60,7 @@
     }
   },
   "notice": {
-    "on": false,
+    "on": true,
     "id": "تطبيق جديد",
     "title": {
       "ar": "تحميل تطبيق حوار X"
