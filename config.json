@@ -1,5 +1,5 @@
 {
-  "version": 1796838859961,
+  "version": 1796838892448,
   "features": {
     "qibla": true,
     "quran": true,
@@ -23,15 +23,15 @@
     "about": true
   },
   "banner": {
-    "on": false,
+    "on": true,
     "id": "android8-v43",
     "text": {
       "ar": "الإصدار الجديد من مِرفاق يتطلب أندرويد 8.0 أو أحدث. الأجهزة الأقدم يستمر فيها إصداركم الحالي بالعمل كالمعتاد."
     },
     "style": "gold",
-    "dismissible": false,
-    "start": "2026-12-01T15:00:00.000Z",
-    "end": "2026-12-04T15:14:00.000Z",
+    "dismissible": true,
+    "start": "2026-12-09T15:00:00.000Z",
+    "end": "2026-12-29T15:14:00.000Z",
     "image": "https://khaledmousa2005.github.io/mirfaq-config/img/b-1796149333190.jpg",
     "button": {
       "label": {
