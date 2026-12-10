@@ -1,5 +1,5 @@
 {
-  "version": 1796891910690,
+  "version": 1796892074465,
   "features": {
     "qibla": true,
     "quran": true,
@@ -44,20 +44,13 @@
   },
   "popup": {
     "on": true,
-    "id": "android8-v43",
+    "id": "رجب ١٤٤٨",
     "text": {
-      "ar": "الإصدار الجديد من مِرفاق يتطلب أندرويد 8.0 أو أحدث. الأجهزة الأقدم يستمر فيها إصداركم الحالي بالعمل كالمعتاد."
+      "ar": "رجب ١٤٤٨\n\nتقبّل الله منا ومنكم وبلّغنا رمضان. بدأ شهر رجب، أحد الأشهر الحرم الأربعة."
     },
     "freq": "session",
     "start": "2026-12-09T15:00:00.000Z",
-    "end": "2026-12-24T15:14:00.000Z",
-    "image": "https://khaledmousa2005.github.io/mirfaq-config/img/p-1796838856383.jpg",
-    "button": {
-      "label": {
-        "ar": "تفاصيل"
-      },
-      "link": "https://elkhaledtech.github.io/mirfaq/download/"
-    }
+    "end": "2026-12-24T15:14:00.000Z"
   },
   "notice": {
     "on": false,
