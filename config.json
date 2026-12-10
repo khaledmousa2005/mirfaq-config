@@ -1,5 +1,5 @@
 {
-  "version": 1796892504340,
+  "version": 1796892544586,
   "features": {
     "qibla": true,
     "quran": true,
@@ -54,7 +54,7 @@
     "freq": "session",
     "start": "2026-12-09T22:00:00.000Z",
     "end": "2026-12-24T15:14:00.000Z",
-    "image": "https://khaledmousa2005.github.io/mirfaq-config/img/p-1796892500715.jpg",
+    "image": "https://khaledmousa2005.github.io/mirfaq-config/img/p-1796892544586.png",
     "page": "home"
   },
   "notice": {
