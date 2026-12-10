@@ -1,5 +1,5 @@
 {
-  "version": 1796892337482,
+  "version": 1796892458978,
   "features": {
     "qibla": true,
     "quran": true,
@@ -51,10 +51,10 @@
     "text": {
       "ar": "تقبّل الله منا ومنكم وبلّغنا رمضان. بدأ شهر رجب، أحد الأشهر الحرم الأربعة."
     },
-    "image": "https://khaledmousa2005.github.io/mirfaq-config/img/p-1796892337482.png",
     "freq": "session",
     "start": "2026-12-09T22:00:00.000Z",
     "end": "2026-12-24T15:14:00.000Z",
+    "image": "https://khaledmousa2005.github.io/mirfaq-config/img/p-1796892455397.jpg",
     "page": "home"
   },
   "notice": {
