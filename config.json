@@ -82,13 +82,13 @@
     }
   },
   "update": {
-    "on": false,
-    "id": "v4.5.14",
+    "on": true,
+    "id": "v4.5.18",
     "text": {
-      "ar": "يتوفر إصدار جديد من مِرفاق (4.2): تحذيرات الأذان وإعدادات التشغيل التلقائي"
+      "ar": "في إصدار جديد من مِرفاق (4.5.18). حدّث التطبيق."
     },
     "link": "https://elkhaledtech.github.io/downloads/Mirfaq.apk",
-    "latestVersionCode": 24
+    "latestVersionCode": 61
   },
   "donate": {
     "on": false,
