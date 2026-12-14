@@ -87,7 +87,8 @@
       "ar": "في إصدار جديد من مِرفاق (4.5.18). حدّث التطبيق."
     },
     "link": "https://elkhaledtech.github.io/downloads/Mirfaq.apk",
-    "latestVersionCode": 61
+    "latestVersionCode": 61,
+    "force": true
   },
   "donate": {
     "on": false,
