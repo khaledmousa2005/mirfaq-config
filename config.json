@@ -1,5 +1,5 @@
 {
-  "version": 1797215764846,
+  "version": 1797215992934,
   "features": {
     "qibla": true,
     "quran": true,
@@ -23,21 +23,20 @@
     "about": true
   },
   "banner": {
-    "on": false,
-    "id": "android8-v43",
+    "on": true,
+    "id": "v4.5.18",
     "text": {
-      "ar": "الإصدار الجديد من مِرفاق يتطلب أندرويد 8.0 أو أحدث. الأجهزة الأقدم يستمر فيها إصداركم الحالي بالعمل كالمعتاد."
+      "ar": "صدر إصدار جديد من مِرفاق (4.5.18). ننصح بالتحديث إلى أحدث إصدار."
     },
     "style": "gold",
-    "dismissible": false,
-    "start": "2026-12-09T15:00:00.000Z",
-    "end": "2026-12-29T15:14:00.000Z",
-    "image": "https://khaledmousa2005.github.io/mirfaq-config/img/b-1796149333190.jpg",
+    "dismissible": true,
+    "start": "2026-12-14T02:30:00.000Z",
+    "end": "2027-01-13T00:00:00.000Z",
     "button": {
       "label": {
-        "ar": "تفاصيل "
+        "ar": "تحميل"
       },
-      "link": "https://elkhaledtech.github.io/mirfaq/download/"
+      "link": "https://elkhaledtech.github.io/downloads/Mirfaq.apk"
     },
     "pos": "bottom",
     "freq": "session"
