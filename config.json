@@ -1,5 +1,5 @@
 {
-  "version": 1797470781612,
+  "version": 1797611438567,
   "features": {
     "qibla": true,
     "quran": true,
@@ -23,7 +23,7 @@
     "about": true
   },
   "banner": {
-    "on": true,
+    "on": false,
     "id": "v4.5.18",
     "text": {
       "ar": "صدر إصدار جديد من مِرفاق (4.5.18). ننصح بالتحديث إلى أحدث إصدار."
@@ -84,7 +84,7 @@
     "on": true,
     "id": "v4.5.19",
     "text": {
-      "ar": "في إصدار جديد من مِرفاق (4.5.19). حدّث التطبيق."
+      "ar": "يتوفر إصدار أحدث من مِرفاق. حدّث التطبيق للحصول على آخر التحديثات."
     },
     "link": "https://elkhaledtech.github.io/mirfaq/download/",
     "latestVersionCode": 62,
